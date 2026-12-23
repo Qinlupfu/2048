@@ -1,0 +1,96 @@
+<view class="page">
+  <view class="app">
+    <!-- 品牌区 -->
+    <view class="brand">
+      <view class="eyebrow">
+        <view class="eyebrow-line"></view>
+        <text>数字合成 · 经典益智</text>
+      </view>
+      <view class="title-row">
+        <view class="logo" aria-label="2048">
+          <text class="logo-a">20</text><text class="logo-b">48</text>
+        </view>
+        <view class="seal">合</view>
+      </view>
+      <view class="tagline">让相同的数字相遇，一步一步，合到 2048。</view>
+    </view>
+
+    <!-- 分数 -->
+    <view class="hud">
+      <view class="stat stat-score {{scoreBumpCls}}">
+        <text class="stat-label">分数</text>
+        <text class="stat-value">{{scoreText}}</text>
+        <view class="score-fx">
+          <view wx:for="{{scoreFx}}" wx:key="id" class="score-add">+{{item.text}}</view>
+        </view>
+      </view>
+      <view class="stat stat-best {{bestBumpCls}}">
+        <text class="stat-label">最高分</text>
+        <text class="stat-value">{{bestText}}</text>
+      </view>
+    </view>
+
+    <!-- 操作 -->
+    <view class="actions">
+      <view class="btn btn-primary" hover-class="btn-hover" bindtap="onNewTap">新开一局</view>
+      <view class="btn btn-ghost {{undoDisabled ? 'btn-disabled' : ''}}" hover-class="{{undoDisabled ? 'none' : 'btn-hover'}}" bindtap="onUndoTap">撤销一步</view>
+      <view class="btn btn-icon {{haptics ? '' : 'btn-icon-off'}}" hover-class="btn-hover" bindtap="onToggleHaptics" aria-label="震动反馈开关">
+        <text class="btn-icon-text">震动</text>
+      </view>
+    </view>
+
+    <!-- 棋盘 -->
+    <view class="board {{boardNudge}}" style="width:{{boardW}}px;height:{{boardW}}px;border-radius:{{boardRadius}}px;"
+          catchtouchstart="onTouchStart" catchtouchmove="onTouchMove" catchtouchend="onTouchEnd" catchtouchcancel="onTouchEnd">
+      <view wx:for="{{bgCells}}" wx:key="id" class="cell"
+            style="left:{{item.x}}px;top:{{item.y}}px;width:{{cell}}px;height:{{cell}}px;border-radius:{{tileRadius}}px;"></view>
+      <view wx:for="{{tiles}}" wx:key="id" class="tile {{item.zCls}}"
+            style="width:{{cell}}px;height:{{cell}}px;transform:translate3d({{item.x}}px,{{item.y}}px,0);transition-duration:{{animMs}}ms;">
+        <view class="tile-face {{item.vCls}} {{item.animCls}}" style="font-size:{{item.fs}}px;border-radius:{{tileRadius}}px;">{{item.value}}</view>
+      </view>
+    </view>
+
+    <view class="board-hint">在棋盘上滑动，让相同的数字相遇</view>
+
+    <!-- 合成路线 -->
+    <view class="route">
+      <view class="route-head">
+        <text class="route-label">合成路线</text>
+        <text class="route-count">{{routeCount}}</text>
+      </view>
+      <view class="chips">
+        <view wx:for="{{chips}}" wx:key="v" class="chip {{item.vCls}} {{item.stateCls}}">{{item.v}}</view>
+      </view>
+    </view>
+
+    <!-- 底部信息 -->
+    <view class="tips">
+      <view class="meta-row">
+        <text class="meta-text">步数</text><text class="meta-num">{{moves}}</text>
+        <text class="meta-text meta-gap">最大方块</text><text class="meta-num">{{maxTile}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 过关 / 终局 / 重开确认弹层 -->
+  <view wx:if="{{overlay}}" class="overlay" catchtouchmove="noop">
+    <view class="overlay-card {{overlay.mode}}">
+      <view class="overlay-badge {{overlay.badgeCls}}">{{overlay.badge}}</view>
+      <view class="ov-title">{{overlay.title}}</view>
+      <view class="ov-desc">
+        <view wx:for="{{overlay.descLines}}" wx:key="*this" class="ov-desc-line">{{item}}</view>
+      </view>
+      <view wx:if="{{overlay.stats.length}}" class="ov-stats">
+        <view wx:for="{{overlay.stats}}" wx:key="label" class="ov-stat">
+          <text class="ov-stat-label">{{item.label}}</text>
+          <text class="ov-stat-val">{{item.value}}</text>
+        </view>
+      </view>
+      <view class="ov-actions">
+        <view wx:for="{{overlay.actions}}" wx:key="key" class="btn {{item.cls}}" hover-class="btn-hover"
+              data-action="{{item.action}}" bindtap="onOverlayTap">{{item.label}}</view>
+      </view>
+      <button wx:if="{{overlay.showShare}}" class="share-btn" open-type="share" hover-class="share-hover">分享战绩给好友</button>
+    </view>
+  </view>
+</view>

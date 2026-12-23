@@ -7,6 +7,10 @@
 
 打开网页即可玩，**不需要在电脑上开服务，也不暴露任何本地端口**。电脑上也可以直接双击 `index.html` 离线玩。
 
+## 微信小程序版
+
+[`miniprogram/`](miniprogram/README.md) 是原生微信小程序版本（WXML / WXSS / JS，无 web-view、无外部依赖、无后端）：触屏滑动、撤销 30 步、本地自动存档、2048 过关 / 完美收官 / 终局、轻震动、分享战绩给好友、`onShareTimeline`。用**微信开发者工具**导入 `miniprogram/` 目录即可（`appid` 为 `touristappid` 测试号）；详细说明见 [miniprogram/README.md](miniprogram/README.md)。
+
 ## 手机上怎么用
 
 1. 手机浏览器打开 **https://qinlupfu.github.io/2048/**（Wi-Fi 或流量都行）。
@@ -87,5 +91,6 @@ localStorage.removeItem('dsh.2048.v1')
 - **手机布局实测**：390×844、320×568 无横向溢出；320×568 终局 / 过关层为整屏弹层且无需滚动；真实触摸滑动可合并得分。
 - **PWA 实测**（Chrome 无头）：Service Worker 就绪并接管页面；核心文件全部预缓存；`Page.getInstallabilityErrors` 返回空数组；**离线刷新后仍可打开并继续下棋**；`file://` 双击同样可用。
 - **线上部署**：GitHub Pages 已启用 HTTPS，发布地址见页面顶部。
+- **微信小程序版**：19 项 Node 模拟测试 + 静态检查全部通过（合并规则、触摸手势、撤销、通关 / 完美收官 / 终局、持久化、损坏存档、震动、分享、60 步连滑、setData 负载优化等）；用 Chromium 对真实 WXSS 做了 390px 手机尺寸视觉预览校对。微信开发者工具未安装在本机，真机编译 / 预览请按 `miniprogram/README.md` 导入后进行。
 
 > 调试：地址末尾加 `#dev` 会挂出仅供测试的 `window.__2048`（普通访问不暴露）。
